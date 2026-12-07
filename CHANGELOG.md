@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1 — 7 December 2026
+
+- Runs on macOS 14 Sonoma and later. Earlier versions could not connect on
+  macOS older than the newest release.
+- The download is about half the size.
+
 ## 0.3.0 — 7 December 2026
 
 Switchyard gets its own look, and shows you where your traffic goes.

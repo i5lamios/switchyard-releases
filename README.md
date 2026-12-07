@@ -69,7 +69,7 @@ plus one for your normal internet. Type any address to see which VPN handles it.
 
 Everything Switchyard needs is inside the app. There's nothing else to install.
 
-**Needs:** a Mac with Apple silicon (M1 or newer) and macOS 26 or later.
+**Needs:** a Mac with Apple silicon (M1 or newer) and macOS 14 Sonoma or later.
 
 ## Updates
 
