@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 110" width="160" height="160">
+  <style>
+    .t { fill: none; stroke-linecap: round; stroke-width: 6; }
+    .s { stroke: #85B7EB; stroke-width: 3; stroke-linecap: round; opacity: 0; }
+    .draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+    #trunk { animation: trunk 5s ease-out infinite; }
+    #left, #rightRail { animation: branch 5s ease-out infinite; }
+    #lit { animation: lit 5s ease-in-out infinite; }
+    #s1 { animation: s1 5s linear infinite; }
+    #s2 { animation: s2 5s linear infinite; }
+    #s3 { animation: s3 5s linear infinite; }
+    @keyframes trunk  { 0%,2% { stroke-dashoffset: 1 } 10%,88% { stroke-dashoffset: 0; opacity: 1 } 96%,100% { stroke-dashoffset: 0; opacity: 0 } }
+    @keyframes branch { 0%,8% { stroke-dashoffset: 1 } 20%,88% { stroke-dashoffset: 0; opacity: 1 } 96%,100% { stroke-dashoffset: 0; opacity: 0 } }
+    @keyframes lit    { 0%,24% { stroke-dashoffset: 1 } 36%,88% { stroke-dashoffset: 0; opacity: 1 } 96%,100% { stroke-dashoffset: 0; opacity: 0 } }
+    @keyframes s1 { 0%,14% { opacity: 0 } 18%,88% { opacity: .85 } 96%,100% { opacity: 0 } }
+    @keyframes s2 { 0%,17% { opacity: 0 } 21%,88% { opacity: .85 } 96%,100% { opacity: 0 } }
+    @keyframes s3 { 0%,20% { opacity: 0 } 24%,88% { opacity: .85 } 96%,100% { opacity: 0 } }
+  </style>
+  <rect width="110" height="110" rx="24.75" fill="#0C447C"/>
+  <line id="s1" class="s" x1="47" y1="92" x2="63" y2="92"/>
+  <line id="s2" class="s" x1="47" y1="82" x2="63" y2="82"/>
+  <line id="s3" class="s" x1="47" y1="72" x2="63" y2="72"/>
+  <path id="trunk" class="t draw" pathLength="1" stroke="#E6F1FB" d="M55 100 L55 65"/>
+  <path id="left" class="t draw" pathLength="1" stroke="#B4B2A9" d="M55 65 Q55 45 33 28"/>
+  <path id="rightRail" class="t draw" pathLength="1" stroke="#5DCAA5" stroke-opacity=".4" d="M55 65 Q55 45 77 28"/>
+  <path id="lit" class="t draw" pathLength="1" stroke="#5DCAA5" d="M55 65 Q55 45 77 28"/>
+</svg>

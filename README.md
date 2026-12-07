@@ -1,98 +1,93 @@
 <p align="center">
-  <img src="assets/icon.png" width="128" height="128" alt="Switchyard icon">
+  <img src="assets/icon-animated.svg" width="128" height="128" alt="Switchyard">
 </p>
 
 <h1 align="center">Switchyard</h1>
 
 <p align="center">
-  A macOS menu bar app for company VPNs that sends only company traffic through the tunnel.<br>
-  FortiGate · GlobalProtect · Cisco AnyConnect · several at once
+  <b>Your company VPN, without losing the rest of your internet.</b><br>
+  A small menu bar app for FortiGate, GlobalProtect and Cisco AnyConnect.
 </p>
 
 <p align="center">
-  <a href="https://github.com/i5lamios/switchyard-releases/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/i5lamios/switchyard-releases?label=download&color=1D9E75"></a>
-  <img alt="macOS 26 or later" src="https://img.shields.io/badge/macOS-26%2B-0C447C">
-  <img alt="Apple Silicon" src="https://img.shields.io/badge/Apple%20Silicon-arm64-444441">
+  <a href="https://github.com/i5lamios/switchyard-releases/releases/latest"><img alt="Download" src="https://img.shields.io/github/v/release/i5lamios/switchyard-releases?label=download&color=1D9E75&style=for-the-badge"></a>
 </p>
 
----
+<p align="center">
+  <img src="assets/screens/status.png" width="820" alt="Switchyard's Status page with two connected VPNs">
+</p>
 
-This repository holds the signed builds of Switchyard. Installed copies check it
-once a week (you can turn that off) and offer new versions on their **Updates**
-page.
+## Why Switchyard
 
-## Download
+Most VPN apps send **everything** through the company network: video calls lag,
+streaming breaks and websites think you are in another country. Switchyard
+sends only work traffic through the VPN. Everything else goes the way it
+always does.
 
-1. Download **`Switchyard-VERSION.dmg`** from the [latest release](https://github.com/i5lamios/switchyard-releases/releases/latest).
+- **Only work traffic goes through the VPN.** Switchyard uses the networks and
+  names your company VPN gives it. Nothing to set up by hand.
+- **Several VPNs at once.** Office, a client and a lab, side by side, each with its own switch.
+- **Signs in for you.** Password, one-time codes or approval on your phone.
+  Saved passwords are unlocked with Touch ID.
+- **Stays connected.** If the connection drops, Switchyard reconnects by itself and lets you know.
+- **Shows what is happening.** See which VPN handles which address, how fast
+  the connection answers, and when it dropped today.
+
+## See where your traffic goes
+
+The Routes page draws your Mac's traffic as a rail yard: one track per VPN,
+plus one for your normal internet. Type any address to see which VPN handles it.
+
+<p align="center">
+  <img src="assets/screens/routes.gif" width="760" alt="Animated map of routes: trains run along each connected VPN's track">
+</p>
+
+## Everything from the menu bar
+
+<table>
+  <tr>
+    <td width="36%" valign="top"><img src="assets/screens/menu.png" alt="The menu bar panel"></td>
+    <td valign="top">
+      <img src="assets/screens/connections.png" alt="Setting up a connection">
+      <p>Connect, see how long you've been on, and switch single routes on
+      or off without opening the window.</p>
+      <p>Adding a connection takes a name, the address of your VPN and your
+      username. <b>Detect</b> works out which kind of VPN it is, and every
+      field has a <b>?</b> that explains it.</p>
+    </td>
+  </tr>
+</table>
+
+## Install
+
+1. Download **Switchyard-<i>version</i>.dmg** from the [latest release](https://github.com/i5lamios/switchyard-releases/releases/latest).
 2. Open it and drag **Switchyard** to **Applications**.
-3. Open Switchyard. The first time, macOS blocks it because it is not signed with
-   an Apple Developer ID: open **System Settings → Privacy & Security** and click
-   **Open Anyway** next to the Switchyard message.
-4. Click the fork in the menu bar, then **Set Up**. macOS asks for Touch ID or your
-   password once to install the network helper.
+3. Open Switchyard. The first time, macOS asks you to confirm: go to
+   **System Settings → Privacy & Security** and click **Open Anyway**.
+4. Click the fork icon in the menu bar and choose **Set Up**. Confirm with
+   Touch ID or your password. That's the only time Switchyard asks.
 
-The VPN engine (a patched [openconnect](https://www.infradead.org/openconnect/))
-is inside the app: nothing else to install, no Homebrew needed.
+Everything Switchyard needs is inside the app. There's nothing else to install.
 
-## What it does
+**Needs:** a Mac with Apple silicon (M1 or newer) and macOS 26 or later.
 
-| | |
-|---|---|
-| **Split tunneling** | Only the networks the VPN announces go through it, never your whole internet. If the gateway announces none, Switchyard routes the private network its DNS servers are in. |
-| **Split DNS** | Names under the VPN's domains are asked of its DNS servers; everything else uses your normal DNS. |
-| **Several VPNs at once** | Each with its own routes, DNS and switch. |
-| **Sign-in** | Password, one-time codes (made from a saved TOTP secret), codes appended to the password, or approval on your phone. |
-| **Touch ID** | Saved passwords are sealed by the Mac's Secure Enclave and unlocked with Touch ID. |
-| **Stays connected** | Reconnects after drops; keeps GlobalProtect HTTPS tunnels up through rekeys and hourly HIP checks. |
-| **Routes page** | Every route with its own switch and a reachability check. |
-| **Log** | Filters, copy and export; kept for the time you choose. |
+## Updates
 
-## Release files
+Switchyard checks for new versions once a week and offers them on its
+**Updates** page. One click installs it, with no password. You can turn the
+check off in Settings.
 
-Each release has three files:
-
-| File | What it is |
-|---|---|
-| `Switchyard-VERSION.dmg` | For installing on a Mac |
-| `Switchyard-VERSION.zip` | What installed copies download when they update |
-| `Switchyard-VERSION.zip.sig` | Ed25519 signature of the zip |
-
-An update is installed only if the zip's signature matches the key built into
-Switchyard. The helper checks the signature again before it replaces itself, so
-updates need no administrator password.
-
-### Checking a download yourself
-
-The public key is
-
-```
-b9LMjz40bT5BGnwsDciUXkQgr6SPDqDfYRkSduFhJxE=
-```
-
-To check a zip against its signature:
-
-```sh
-cat > verify.swift <<'SWIFT'
-import CryptoKit; import Foundation
-let a = CommandLine.arguments
-let key = try Curve25519.Signing.PublicKey(rawRepresentation: Data(base64Encoded: "b9LMjz40bT5BGnwsDciUXkQgr6SPDqDfYRkSduFhJxE=")!)
-let sig = Data(base64Encoded: try String(contentsOfFile: a[2], encoding: .utf8).trimmingCharacters(in: .whitespacesAndNewlines))!
-print(key.isValidSignature(sig, for: try Data(contentsOf: URL(fileURLWithPath: a[1]))) ? "Signature OK" : "Signature does NOT match")
-SWIFT
-swift verify.swift Switchyard-VERSION.zip Switchyard-VERSION.zip.sig
-```
-
-Each release's notes also list the SHA-256 of its files (`shasum -a 256 FILE`).
+Each release lists three files. **You only need the `.dmg`.** The `.zip` and
+`.sig` are what Switchyard downloads when it updates itself. The `.sig` proves
+the update really comes from here, and Switchyard refuses any update without
+it.
 
 ## Privacy
 
-The update check is one request to the GitHub API for the latest release. It
-carries no identifier, nothing about your VPNs, and no usage data. Nobody counts
-installs.
+Switchyard has no account, no analytics and no tracking. The weekly update
+check asks GitHub for the latest version number and sends nothing about you,
+your Mac or your VPNs. Your passwords stay on your Mac, sealed by its Secure Enclave.
 
-## Requirements
+---
 
-- macOS 26 or later
-- Apple Silicon (M1 or newer)
-
-See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
+<p align="center"><sub>What's new in each version: <a href="CHANGELOG.md">CHANGELOG.md</a></sub></p>
