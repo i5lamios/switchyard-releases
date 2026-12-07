@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.2 — 7 December 2026
+
+- Reach everything behind your VPN: when a gateway announces routes only to
+  its own DNS servers, Switchyard still routes the private network behind them.
+- No more false red graphs on networks that block ping: the reply-time graph
+  now measures with a DNS question.
+- Route checks also try DNS and common ports (web, Remote Desktop) when an
+  address ignores ping.
+
 ## 0.3.1 — 7 December 2026
 
 - Runs on macOS 14 Sonoma and later. Earlier versions could not connect on
