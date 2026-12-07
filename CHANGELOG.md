@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.3 — 7 December 2026
+
+- The menu bar panel always fits its content, with no empty space after it changes.
+- Route map: click "+N more" to see all of a connection's routes, "Show fewer" to fold them up.
+- Routes a gateway announces more than once are listed and added only once.
+
 ## 0.3.2 — 7 December 2026
 
 - Reach everything behind your VPN: when a gateway announces routes only to
