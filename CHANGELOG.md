@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.3.0 — 7 December 2026
+
+Switchyard gets its own look, and shows you where your traffic goes.
+
+- Route map: your Mac's traffic drawn as a rail yard, one track per VPN
+- "Which VPN handles this?": type any address to see which connection it goes through
+- Reply time: a live graph of how fast your VPN answers
+- Log timeline with today's connected time at a glance
+- Detect works out which kind of VPN an address is
+- Help for every field in the connection editor; common options are simple switches
+- New icon, a fresh dark look and animations
+- Smaller, see-through menu with a settings button
+- Reconnect and Show log buttons on notifications
+- Fixed: the icon animation sometimes stopped halfway
+
 ## 0.2.0 — 7 December 2026
 
 First release with automatic updates.
